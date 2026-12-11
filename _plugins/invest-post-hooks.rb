@@ -9,7 +9,7 @@ Jekyll::Hooks.register :posts, :pre_render do |post|
   notes << "이 판단을 **#{post.data['review_date']}**에 다시 점검합니다." if post.data['review_date']
 
   top = notes.empty? ? '' : "> #{notes.join(' ')}\n{: .prompt-info }\n\n"
-  bottom = "\n\n> 개인 공부 기록이며 특정 종목의 매수·매도를 권유하지 않습니다. " \
+  bottom = "\n\n<!-- disclaimer -->\n\n> 개인 공부 기록이며 특정 종목의 매수·매도를 권유하지 않습니다. " \
            "투자 판단과 그 결과에 대한 책임은 본인에게 있습니다.\n{: .prompt-warning }\n"
 
   post.content = top + post.content + bottom
