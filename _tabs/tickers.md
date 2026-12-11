@@ -1,5 +1,4 @@
 ---
-title: 종목
 icon: fas fa-chart-line
 order: 3
 ---
