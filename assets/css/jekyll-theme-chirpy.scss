@@ -1,0 +1,53 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* 머니 그린 테마 (라이트 모드) */
+@mixin money-green {
+  --link-color: #0f7b5f;
+  --toc-highlight: #0f7b5f;
+  --sidebar-bg: #eef6f2;
+  --sidebar-hover-bg: rgb(15 123 95 / 12%);
+  --sidebar-active-color: #0b5c47;
+  --site-title-color: #0b5c47;
+  --btn-share-hover-color: #0f7b5f;
+  --prompt-info-bg: #e6f4ee;
+  --prompt-info-icon-color: #0f7b5f;
+}
+
+/* 머니 그린 테마 (다크 모드: 강조색만 녹색 계열로) */
+@mixin money-green-dark {
+  --link-color: #5fd3a8;
+  --toc-highlight: #5fd3a8;
+  --sidebar-active-color: #5fd3a8;
+}
+
+:root[data-bs-theme='light'] {
+  @include money-green;
+}
+
+:root[data-bs-theme='dark'] {
+  @include money-green-dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) {
+    @include money-green;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    @include money-green-dark;
+  }
+}
