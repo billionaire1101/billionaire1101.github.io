@@ -8,7 +8,7 @@
 
 ## 글 쓰는 법
 
-1. `_templates/analysis.md`를 참고해 `_posts/YYYY-MM-DD-영문-제목.md`로 작성합니다. (형식은 자유)
+1. `_templates/`의 종목분석(`analysis.md`), 매매일지(`journal.md`)를 참고해 `_posts/YYYY-MM-DD-영문-제목.md`로 작성합니다. (형식은 자유)
 2. `ticker`를 적으면 종목 탭에 모입니다.
 3. 면책 문구는 모든 글 하단에 자동으로 붙습니다.
 4. push하면 1~2분 뒤 반영됩니다.
